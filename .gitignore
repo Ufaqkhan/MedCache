@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Generated videos and downloaded checkpoints (the model folders have their own .gitignore)
+/outputs/
+/checkpoints/
+/Models/WAN2.1/outputs/
+/Models/WAN2.1/Wan2.1-*/
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medcache"
+version = "1.0.0"
+description = "MedCache: training-free spatially aware caching for accelerated medical video generation"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Ufaq Khan" },
+    { name = "Umair Nawaz" },
+    { name = "Sathira Silva" },
+    { name = "Numan Saeed" },
+    { name = "Muhammad Umer Sheikh" },
+    { name = "Muhammad Bilal" },
+    { name = "Junaid Qadir" },
+    { name = "Lena Maier-Hein" },
+    { name = "Yutong Xie" },
+    { name = "Muhammad Haris Khan" },
+]
+keywords = ["video generation", "diffusion", "rectified flow", "caching", "inference acceleration", "medical"]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["torch>=2.1"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Paper = "https://openreview.net/forum?id=nJdSfl9uaK"
+Homepage = "https://ufaqkhan.github.io/MedCache-Website/"
+Repository = "https://github.com/Ufaqkhan/MedCache"
+
+[tool.setuptools]
+packages = ["medcache"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
