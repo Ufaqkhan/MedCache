@@ -20,7 +20,7 @@ python examples/inference.py -i assets/base/robot_pouring.json -o outputs/medcac
     --model 14B/post-trained --medcache_enabled
 ```
 
-All MedCache flags (`--medcache_thresh`, `--medcache_risk_beta`, `--medcache_guard_enabled`, ...) are listed in the [repository README](../../README.md#configuration); their defaults are the paper settings. [docs/settings.md](../../docs/settings.md) lists the flags for each row of the results table. MedCache supports single-GPU inference; do not combine it with `torchrun` context parallelism. A later `uv sync` removes packages that are not in the lock file, so re-run `uv pip install -e ../..` after it (or use `uv sync --inexact`).
+The main MedCache flags (`--medcache_thresh`, `--medcache_risk_beta`, `--medcache_guard_enabled`, ...) are listed in the [repository README](../../README.md#configuration); their defaults are the paper settings. [docs/settings.md](../../docs/settings.md) lists the flags for each row of the results table. MedCache supports single-GPU inference; do not combine it with `torchrun` context parallelism. A later `uv sync` removes packages that are not in the lock file, so re-run `uv pip install -e ../..` after it (or use `uv sync --inexact`).
 
 The upstream README follows.
 

@@ -154,57 +154,22 @@ domain prior, effective threshold) and `<name>_latency.json` (wall-clock seconds
 
 ---
 
-## 🧩 Use MedCache with any model
-
-MedCache only needs a denoiser that maps a latent to an output of the same shape and a sampler with a fixed
-number of steps. Wrap the denoiser once and reset the cache before every generation:
-
-```python
-from medcache import MedCacheConfig, attach
-
-cache = attach(pipe.transformer, MedCacheConfig(num_steps=50, cfg_passes=2), latent_arg="x")
-
-for prompt in prompts:
-    cache.reset(prompt=prompt)                 # new generation; applies the optional prompt prior
-    video = pipe(prompt, num_inference_steps=50)
-    print(cache.last_summary["reuse_rate"])    # fraction of network passes that were reused
-```
-
-The latent may be a `[B, C, T, H, W]` tensor or a list of `[C, T, H, W]` tensors. Use `cfg_passes=2` when every
-step calls the network for the conditional and then the unconditional branch, and `cfg_passes=1` otherwise. See
-[docs/integration.md](docs/integration.md) for the full API, how to check a new integration, and the statistics
-MedCache reports.
-
----
-
 ## 🎛️ Configuration
 
-Every setting is a field of `MedCacheConfig` and a command-line flag of the bundled models, with the same syntax
-for all of them. The defaults are the paper settings. Three of the Cosmos rows in the results table also raise
-kappa, and [docs/settings.md](docs/settings.md) lists the flags for each Cosmos row. On/off settings are switches:
-`--medcache_trace` turns one on and `--no-medcache_guard_enabled` turns one off.
+The main settings are below. Their defaults are the paper settings. Three of the Cosmos rows in the results table
+also raise kappa, and [docs/settings.md](docs/settings.md) lists the flags for each Cosmos row. On/off settings are
+switches, for example `--no-medcache_guard_enabled` turns the guard off. The remaining settings (cue weights, guard
+details, final steps, tracing) are fields of `MedCacheConfig`, documented in [medcache/config.py](medcache/config.py).
 
-| Flag / field | Default | Meaning |
+| Flag | Default | Meaning |
 | :--- | :---: | :--- |
 | `--medcache_enabled` | off | Enable MedCache. |
-| `num_steps` (field only) | from sampler | Visible denoising steps of the sampler. |
-| `cfg_passes` (field only) | 2 | Network passes per denoising step: 2 for sequential CFG (cond, then uncond), 1 without CFG. |
 | `--medcache_warmup_steps` | 6 | W0: the first denoising steps always run the network. |
-| `--medcache_final_steps` | 2 | The last denoising steps always run the network. |
 | `--medcache_thresh` | 0.095 | tau: base threshold on the accumulated error. |
 | `--medcache_over_thresh_scale` | 1.1 | kappa: an accumulated error of at least kappa * tau_eff always recomputes. |
 | `--medcache_risk_beta` | 6.0 | beta: weight of the spatial risk map in the drift (0 disables spatial weighting). |
-| `--medcache_structure_weight` | 1.0 | alpha_S: weight of the structural (Sobel) cue. |
-| `--medcache_frequency_weight` | 0.75 | alpha_F: weight of the high-frequency (Laplacian) cue. |
-| `--medcache_motion_weight` | 1.25 | alpha_M: weight of the relative-motion cue. |
-| `--medcache_risk_downsample` | 2 | Average-pooling factor applied before the risk map is computed. |
-| `--medcache_risk_refresh_interval` | 1 | Recompute the risk map after every N computed conditional passes. |
 | `--medcache_guard_enabled` | True | Enable the optional lazy high-frequency guard. |
-| `--medcache_guard_lazy_frac` | 0.2 | eta: the guard runs only once the accumulated error exceeds eta * tau_eff. |
-| `--medcache_guard_topk_ratio` | 0.12 | K: fraction of highest-risk locations checked by the guard. |
-| `--medcache_guard_max_ratio` | 1.5 | rho: the guard forces a recompute above this Laplacian-energy ratio. |
 | `--medcache_domain_prior` | True | Enable the optional prompt-derived domain prior (tau_eff = sigma * tau). |
-| `--medcache_trace` | False | Record one row per network pass in the generation summary. |
 
 ---
 

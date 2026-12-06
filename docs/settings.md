@@ -1,7 +1,8 @@
 # Settings for the Cosmos rows of the results table
 
 The MedCache defaults are the paper settings: τ = 0.095, κ = 1.1, β = 6.0, 6 warm-up steps, 2 final steps,
-η = 0.2, K = 0.12 and ρ = 1.5. All flags are described under Configuration in the [README](../README.md).
+η = 0.2, K = 0.12 and ρ = 1.5. The main flags are described under Configuration in the [README](../README.md),
+and every setting in [medcache/config.py](../medcache/config.py).
 
 Three of the six Cosmos rows of the results table use the defaults unchanged. The other three also keep τ and
 every other default, and only raise κ (`--medcache_over_thresh_scale`), the multiple of τ<sub>eff</sub> at which the

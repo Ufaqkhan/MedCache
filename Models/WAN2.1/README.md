@@ -12,7 +12,7 @@ pip install -e ../..           # the medcache package from the repository root
 
 To use MedCache, add `--medcache_enabled` to a `generate.py` command for the `t2v` or `i2v` tasks (single GPU).
 
-All MedCache flags (`--medcache_thresh`, `--medcache_risk_beta`, `--medcache_guard_enabled`, ...) are listed in the [repository README](../../README.md#configuration); their defaults are the paper settings. MedCache supports single-GPU inference; do not combine it with `torchrun`. To run a whole evaluation jsonl, see [Evaluation/run_wan.py](../../Evaluation/run_wan.py).
+The main MedCache flags (`--medcache_thresh`, `--medcache_risk_beta`, `--medcache_guard_enabled`, ...) are listed in the [repository README](../../README.md#configuration); their defaults are the paper settings. MedCache supports single-GPU inference; do not combine it with `torchrun`. To run a whole evaluation jsonl, see [Evaluation/run_wan.py](../../Evaluation/run_wan.py).
 
 The upstream README follows.
 
